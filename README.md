@@ -14,6 +14,10 @@ npm run dev
 
 Tailwind is used through `@apply` in the section stylesheets under `src/styling/`. JSX uses semantic class names, with shared page layout in `base.css` and separate files for the header, hero, catalog, footer, and overlays.
 
+## Components and navigation
+
+Reusable storefront sections, catalog controls/cards, cart rows/summary, profile/order panels, and drawers live in separate files under `src/components/`. `App.tsx` keeps account/cart state and passes data and actions into them. `src/router.ts` centralizes the in-page hash links for the home, browse, catalog, and promise sections; navigation stays on one page and does not add a routing dependency.
+
 For guest mode, leave `.env` empty. The cart and demo orders are stored in that browser. To enable Google accounts:
 
 1. Create a Firebase project and register a web app.
