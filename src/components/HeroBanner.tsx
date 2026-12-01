@@ -27,6 +27,7 @@ export default function HeroBanner() {
           </div>
         </div>
       </div>
+      <p className="hero-caption">Fresh from the Bake More kitchen</p>
     </section>
   )
 }

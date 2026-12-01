@@ -12,7 +12,7 @@ type Props = {
 // Displays occasion, cake-style, and flavour menus that filter the catalog.
 export default function BrowseCategoryMenu({ activeFacet, onChoose }: Props) {
   return (
-    <section id={sectionRoutes.browse.id} className="page-shell browse-section">
+    <section id={sectionRoutes.browse.id} className="browse-section">
       <h2 className="browse-heading">A cake for every kind of day</h2>
       <nav aria-label="Browse cakes by category" className="browse-nav">
         {browseSections.map((section) => (

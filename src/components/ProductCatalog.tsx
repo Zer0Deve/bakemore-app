@@ -83,70 +83,67 @@ function ProductCatalog({ search, onSearchChange, onAdd }: Props) {
   }
 
   return (
-    <>
-      <BrowseCategoryMenu activeFacet={activeFacet} onChoose={chooseFacet} />
-
-      <section id={sectionRoutes.catalog.id} className="catalog-section">
-        <div className="page-shell catalog-inner">
-          <div className="catalog-heading-row">
-            <div>
-              <p className="catalog-eyebrow">Fresh from the Bake More kitchen</p>
-              <h2 className="catalog-title">The cake shelf</h2>
-            </div>
-            <span className="catalog-count">{matchingProducts.length} cakes to explore</span>
+    <section id={sectionRoutes.catalog.id} className="catalog-section">
+      <div className="page-shell catalog-inner">
+        <div className="catalog-heading-row">
+          <div>
+            <h2 className="catalog-title">The cake shelf</h2>
           </div>
+          <span className="catalog-count">{matchingProducts.length} cakes to explore</span>
+        </div>
 
-          <CatalogControls
-            search={search}
-            delivery={delivery}
-            priceRange={priceRange}
-            sort={sort}
-            onSearchChange={onSearchChange}
-            onDeliveryChange={(value) => { setDelivery(value); setShowAll(false) }}
-            onPriceRangeChange={(value) => { setPriceRange(value); setShowAll(false) }}
-            onSortChange={setSort}
+        <BrowseCategoryMenu activeFacet={activeFacet} onChoose={chooseFacet} />
+
+        <CatalogControls
+          search={search}
+          delivery={delivery}
+          priceRange={priceRange}
+          sort={sort}
+          onSearchChange={onSearchChange}
+          onDeliveryChange={(value) => { setDelivery(value); setShowAll(false) }}
+          onPriceRangeChange={(value) => { setPriceRange(value); setShowAll(false) }}
+          onSortChange={setSort}
+        />
+
+        <div className="catalog-layout">
+          <CatalogFilterSidebar
+            activeFacet={activeFacet}
+            hasFilters={hasFilters}
+            egglessOnly={egglessOnly}
+            onChooseFacet={chooseFacet}
+            onEgglessChange={(value) => { setEgglessOnly(value); setShowAll(false) }}
+            onClearFilters={clearFilters}
           />
 
-          <div className="catalog-layout">
-            <CatalogFilterSidebar
-              activeFacet={activeFacet}
-              hasFilters={hasFilters}
-              egglessOnly={egglessOnly}
-              onChooseFacet={chooseFacet}
-              onEgglessChange={(value) => { setEgglessOnly(value); setShowAll(false) }}
-              onClearFilters={clearFilters}
-            />
-
-            <div className="catalog-results">
-              {activeFacet && (
-                <div className="active-filter">
-                  <span>Showing <strong>{activeFacet.value}</strong> cakes</span>
-                  <button onClick={() => setActiveFacet(null)} aria-label="Clear category filter" className="active-filter-clear"><X size={14} /></button>
-                </div>
-              )}
-              {displayedProducts.length ? (
-                <ProductGrid
-                  products={displayedProducts}
-                  savedProductIds={saved}
-                  onToggleSaved={toggleSaved}
-                  onAdd={onAdd}
-                />
-              ) : (
-                <EmptyCatalogState onClearFilters={clearFilters} />
-              )}
-              {matchingProducts.length > 9 && (
-                <div className="load-more-row">
-                  <button onClick={() => setShowAll((value) => !value)} className="load-more-button">
-                    {showAll ? 'Show fewer cakes' : 'Load more cakes'}
-                    <ArrowDown size={14} data-expanded={showAll} className="load-more-icon" />
-                  </button>
-                </div>
-              )}
-            </div>
+          <div className="catalog-results">
+            {activeFacet && (
+              <div className="active-filter">
+                <span>Showing <strong>{activeFacet.value}</strong> cakes</span>
+                <button onClick={() => setActiveFacet(null)} aria-label="Clear category filter" className="active-filter-clear"><X size={14} /></button>
+              </div>
+            )}
+            {displayedProducts.length ? (
+              <ProductGrid
+                products={displayedProducts}
+                savedProductIds={saved}
+                onToggleSaved={toggleSaved}
+                onAdd={onAdd}
+              />
+            ) : (
+              <EmptyCatalogState onClearFilters={clearFilters} />
+            )}
+            {matchingProducts.length > 9 && (
+              <div className="load-more-row">
+                <button onClick={() => setShowAll((value) => !value)} className="load-more-button">
+                  {showAll ? 'Show fewer cakes' : 'Load more cakes'}
+                  <ArrowDown size={14} data-expanded={showAll} className="load-more-icon" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }
 

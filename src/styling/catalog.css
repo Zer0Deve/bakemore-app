@@ -1,11 +1,11 @@
 /* Category dropdowns expose small image-and-label buttons without taking over the page. */
 .browse-section {
-  @apply py-4 sm:py-6;
+  @apply mb-5;
 }
 
 .browse-heading {
   font-family: 'Playfair Display', serif;
-  @apply mb-4 max-w-[650px] text-3xl tracking-[-.025em] sm:text-[40px];
+  @apply mb-4 max-w-[650px] text-xl tracking-[-.025em] text-berry sm:text-[22px];
 }
 
 .browse-nav {
@@ -50,15 +50,11 @@
 
 /* The catalog section owns product discovery controls and responsive product cards. */
 .catalog-section {
-  @apply scroll-mt-24 bg-[#f8f2ec] py-8 sm:py-10;
+  @apply scroll-mt-24 bg-[#f8f2ec] pb-8 pt-5 sm:pb-10 sm:pt-6;
 }
 
 .catalog-heading-row {
-  @apply mb-7 flex flex-wrap items-end justify-between gap-5;
-}
-
-.catalog-eyebrow {
-  @apply mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-berry;
+  @apply mb-5 flex flex-wrap items-end justify-between gap-5;
 }
 
 .catalog-title {
