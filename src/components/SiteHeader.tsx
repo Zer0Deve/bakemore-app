@@ -6,6 +6,7 @@ type Props = {
   search: string
   cartCount: number
   user: User | null
+  avatarUrl: string
   onSearchChange: (value: string) => void
   onOpenAccount: () => void
   onOpenCart: () => void
@@ -16,6 +17,7 @@ export default function SiteHeader({
   search,
   cartCount,
   user,
+  avatarUrl,
   onSearchChange,
   onOpenAccount,
   onOpenCart,
@@ -49,7 +51,9 @@ export default function SiteHeader({
             />
           </label>
           <button onClick={onOpenAccount} aria-label="Your profile" className="icon-button">
-            {user?.photoURL ? <img src={user.photoURL} alt="" className="profile-avatar" /> : <UserRound size={20} />}
+            {avatarUrl || user?.photoURL
+              ? <img src={avatarUrl || user?.photoURL || ''} alt="" className="profile-avatar" />
+              : <UserRound size={20} />}
           </button>
           <button onClick={onOpenCart} aria-label={`Shopping bag, ${cartCount} items`} className="bag-button">
             <ShoppingBag size={18} />

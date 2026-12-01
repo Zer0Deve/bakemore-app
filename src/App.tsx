@@ -11,10 +11,20 @@ import PromiseSection from './components/PromiseSection'
 import SiteFooter from './components/SiteFooter'
 import SiteHeader from './components/SiteHeader'
 import StatusNotice from './components/StatusNotice'
-import { loadAccount, saveAccountCart, saveAccountOrder } from './lib/account'
+import {
+  deleteAccountAvatar,
+  loadAccount,
+  saveAccountCart,
+  saveAccountOrder,
+  saveAccountAddresses,
+  saveAccountAvatarUrl,
+  saveAccountProfile,
+  uploadAccountAvatar,
+} from './lib/account'
 import { auth, firebaseConfigured, googleProvider } from './lib/firebase'
 import { sectionRoutes } from './router'
-import type { CartLine, Order, Product } from './types'
+import { emptyAccountProfile } from './types'
+import type { AccountProfile, CartLine, Order, Product, ProfileDetails, SavedAddress } from './types'
 
 const GUEST_ORDERS_KEY = 'bakemore.guest-orders'
 const GUEST_CART_KEY = 'bakemore.guest-cart'
@@ -47,6 +57,7 @@ function App() {
   const [user, setUser] = useState<User | null>(null)
   const [authReady, setAuthReady] = useState(!firebaseConfigured)
   const [accountReady, setAccountReady] = useState(false)
+  const [profile, setProfile] = useState<AccountProfile>(emptyAccountProfile)
   const [cart, setCart] = useState<CartLine[]>(readGuestCart)
   const [orders, setOrders] = useState<Order[]>(readGuestOrders)
   const [search, setSearch] = useState('')
@@ -66,11 +77,13 @@ function App() {
     let active = true
     if (!user) {
       setAccountReady(false)
+      setProfile(emptyAccountProfile)
       setOrders(readGuestOrders())
       return
     }
 
     setAccountReady(false)
+    setProfile(emptyAccountProfile)
     const load = async () => {
       try {
         const account = await loadAccount(user)
@@ -87,6 +100,7 @@ function App() {
         if (!active) return
         setCart(mergedCart)
         setOrders([...account.orders, ...newGuestOrders].sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
+        setProfile(account.profile)
         setAccountReady(true)
       } catch (error) {
         console.error('Unable to load your Bake More account.', error)
@@ -168,13 +182,84 @@ function App() {
     }
   }
 
+  async function handleSaveProfile(nextProfile: ProfileDetails) {
+    if (!user || !accountReady) {
+      setNotice('Your saved profile is still loading. Please try again in a moment.')
+      return false
+    }
+    try {
+      await saveAccountProfile(user.uid, nextProfile)
+      setProfile((current) => ({ ...current, ...nextProfile }))
+      return true
+    } catch (error) {
+      console.error('Unable to save your profile.', error)
+      setNotice('We could not save your profile. Check your connection and try again.')
+      return false
+    }
+  }
+
+  async function handleSaveAddresses(addresses: SavedAddress[]) {
+    if (!user || !accountReady) {
+      setNotice('Your saved profile is still loading. Please try again in a moment.')
+      return false
+    }
+    try {
+      await saveAccountAddresses(user.uid, addresses)
+      setProfile((current) => ({ ...current, addresses }))
+      return true
+    } catch (error) {
+      console.error('Unable to save your delivery addresses.', error)
+      setNotice('We could not save your addresses. Check your connection and try again.')
+      return false
+    }
+  }
+
+  async function handleUploadAvatar(file: File) {
+    if (!user || !accountReady) {
+      setNotice('Your saved profile is still loading. Please try again in a moment.')
+      return false
+    }
+    try {
+      const avatarUrl = await uploadAccountAvatar(user.uid, file)
+      await saveAccountAvatarUrl(user.uid, avatarUrl)
+      setProfile((current) => ({ ...current, avatarUrl }))
+      return true
+    } catch (error) {
+      console.error('Unable to update your profile photo.', error)
+      setNotice(error instanceof Error
+        ? error.message
+        : 'We could not update your photo. Check your Firebase Storage setup and try again.')
+      return false
+    }
+  }
+
+  async function handleResetAvatar() {
+    if (!user || !accountReady) {
+      setNotice('Your saved profile is still loading. Please try again in a moment.')
+      return false
+    }
+    try {
+      await deleteAccountAvatar(user.uid)
+      await saveAccountAvatarUrl(user.uid, '')
+      setProfile((current) => ({ ...current, avatarUrl: '' }))
+      return true
+    } catch (error) {
+      console.error('Unable to reset your profile photo.', error)
+      setNotice('We could not reset your photo. Check your Firebase Storage setup and try again.')
+      return false
+    }
+  }
+
   async function handleCheckout() {
     if (!cart.length || busy) return
     setBusy(true)
     const order: Order = {
       id: `BM-${Date.now().toString(36).toUpperCase()}`,
       createdAt: new Date().toISOString(),
-      items: cart,
+      items: cart.map((line) => {
+        const product = products.find((item) => item.id === line.productId)
+        return product ? { ...line, name: product.name, unitPrice: product.price } : line
+      }),
       total: subtotal,
       status: 'Confirmed',
     }
@@ -211,6 +296,7 @@ function App() {
         search={search}
         cartCount={cartCount}
         user={user}
+        avatarUrl={profile.avatarUrl}
         onSearchChange={setSearch}
         onOpenAccount={() => setPanel('account')}
         onOpenCart={() => setPanel('cart')}
@@ -243,10 +329,16 @@ function App() {
             <ProfileDrawer
               user={user}
               orders={orders}
+              profile={profile}
+              profileReady={accountReady}
               busy={busy}
               onClose={() => setPanel(null)}
               onGoogleSignIn={() => void handleGoogleSignIn()}
               onSignOut={() => void handleSignOut()}
+              onSaveProfile={handleSaveProfile}
+              onSaveAddresses={handleSaveAddresses}
+              onUploadAvatar={handleUploadAvatar}
+              onResetAvatar={handleResetAvatar}
             />
           )}
         </DrawerBackdrop>

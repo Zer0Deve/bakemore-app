@@ -18,10 +18,48 @@ export type Product = {
 
 export type CartLine = { productId: string; quantity: number }
 
+export type OrderItem = CartLine & {
+  name?: string
+  unitPrice?: number
+}
+
 export type Order = {
   id: string
   createdAt: string
-  items: CartLine[]
+  items: OrderItem[]
   total: number
   status: 'Confirmed'
+}
+
+export type SavedAddress = {
+  id: string
+  label: string
+  line1: string
+  line2: string
+  city: string
+  state: string
+  postalCode: string
+  isDefault: boolean
+}
+
+export type AccountProfile = {
+  displayName: string
+  phone: string
+  birthday: string
+  favoriteFlavours: string[]
+  favoriteOccasions: string[]
+  avatarUrl: string
+  addresses: SavedAddress[]
+}
+
+export type ProfileDetails = Omit<AccountProfile, 'addresses' | 'avatarUrl'>
+
+export const emptyAccountProfile: AccountProfile = {
+  displayName: '',
+  phone: '',
+  birthday: '',
+  favoriteFlavours: [],
+  favoriteOccasions: [],
+  avatarUrl: '',
+  addresses: [],
 }

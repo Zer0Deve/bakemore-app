@@ -143,6 +143,10 @@
   @apply flex items-center gap-4 p-4;
 }
 
+.profile-card-trigger {
+  @apply w-full text-left transition hover:ring-1 hover:ring-[#e4d7cc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-berry disabled:cursor-wait disabled:opacity-70;
+}
+
 .profile-avatar-large {
   @apply h-14 w-14 rounded-full object-cover;
 }
@@ -155,6 +159,10 @@
   @apply min-w-0;
 }
 
+.profile-card-chevron {
+  @apply shrink-0 text-stone-400;
+}
+
 .profile-name {
   font-family: 'Playfair Display', serif;
   @apply truncate text-xl font-semibold;
@@ -164,6 +172,204 @@
   @apply mt-1 truncate text-xs text-stone-500;
 }
 
+.profile-loading {
+  @apply mt-5 text-center text-xs text-stone-500;
+}
+
+.profile-settings {
+  @apply mt-5 space-y-4;
+}
+
+.profile-settings-section {
+  @apply rounded-2xl border border-[#eee2d9] bg-[#fffaf6] p-4;
+}
+
+.profile-section-heading {
+  @apply flex items-center justify-between gap-3;
+}
+
+.profile-section-heading h3 {
+  font-family: 'Playfair Display', serif;
+  @apply text-lg;
+}
+
+.profile-section-heading h4 {
+  font-family: 'Playfair Display', serif;
+  @apply text-base;
+}
+
+.profile-section-heading p {
+  @apply mt-1 text-[10px] leading-4 text-stone-500;
+}
+
+.profile-photo-editor {
+  @apply mt-4 flex items-center gap-3 rounded-xl bg-white p-3;
+}
+
+.profile-photo-actions {
+  @apply flex min-w-0 flex-wrap items-center gap-2;
+}
+
+.profile-photo-button,
+.profile-photo-reset,
+.address-add-button {
+  @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#e4d7cc] px-3 py-2 text-[10px] font-bold text-stone-600 transition hover:border-berry hover:text-berry disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.profile-photo-button input {
+  @apply sr-only;
+}
+
+.profile-photo-actions small {
+  @apply w-full text-[9px] text-stone-400;
+}
+
+.profile-details-form,
+.address-form {
+  @apply mt-4 space-y-3;
+}
+
+.profile-field {
+  @apply flex flex-col gap-1.5 text-[10px] font-semibold text-stone-600;
+}
+
+.profile-field > span {
+  @apply inline text-[9px] font-normal text-stone-400;
+}
+
+.profile-field input {
+  @apply w-full rounded-xl border border-[#e8ddd3] bg-white px-3 py-2.5 text-xs font-normal text-ink outline-none transition focus:border-berry;
+}
+
+.profile-field input::placeholder {
+  @apply text-stone-400;
+}
+
+.profile-field-grid {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.profile-preferences {
+  @apply rounded-xl border border-[#eee2d9] bg-white p-3;
+}
+
+.profile-preferences legend {
+  @apply px-1 text-[10px] font-bold text-stone-600;
+}
+
+.profile-checkbox-grid {
+  @apply mt-1 grid grid-cols-2 gap-2;
+}
+
+.profile-checkbox {
+  @apply flex items-center gap-2 text-[10px] text-stone-600;
+}
+
+.profile-checkbox input {
+  @apply h-3.5 w-3.5 accent-[#8b3a4b];
+}
+
+.profile-save-button {
+  @apply w-full rounded-full bg-ink py-3 text-xs font-bold text-white transition hover:bg-berry disabled:cursor-not-allowed disabled:opacity-55;
+}
+
+.profile-form-message {
+  @apply text-center text-[10px] text-berry;
+}
+
+.profile-form-error {
+  @apply text-[10px] text-red-700;
+}
+
+.address-book {
+  @apply space-y-3;
+}
+
+.address-list {
+  @apply space-y-3;
+}
+
+.address-card {
+  @apply rounded-xl border border-[#eee2d9] bg-white p-3;
+}
+
+.address-card-heading,
+.address-label,
+.address-actions {
+  @apply flex items-center;
+}
+
+.address-card-heading {
+  @apply justify-between gap-2;
+}
+
+.address-label {
+  @apply min-w-0 gap-2 text-berry;
+}
+
+.address-label strong {
+  @apply truncate text-xs text-ink;
+}
+
+.address-default-badge {
+  @apply shrink-0 rounded-full bg-[#f4e5df] px-2 py-1 text-[8px] font-bold text-berry;
+}
+
+.address-actions {
+  @apply shrink-0 gap-1;
+}
+
+.address-icon-button {
+  @apply grid h-8 w-8 place-items-center rounded-full text-stone-500 transition hover:bg-blush hover:text-berry disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.address-lines {
+  @apply mt-2 text-[10px] leading-4 text-stone-500;
+}
+
+.delivery-estimates {
+  @apply mt-3 flex flex-col gap-1 rounded-lg bg-[#f8f2ec] p-2.5 text-[9px] font-medium text-stone-600;
+}
+
+.delivery-estimates small {
+  @apply mt-1 text-[8px] font-normal text-stone-400;
+}
+
+.address-unavailable,
+.pin-unavailable {
+  @apply mt-2 text-[9px] font-medium text-red-700;
+}
+
+.pin-available {
+  @apply text-[9px] font-medium text-[#3d7851];
+}
+
+.address-empty {
+  @apply rounded-xl bg-white px-3 py-4 text-center text-[10px] text-stone-500;
+}
+
+.address-add-button {
+  @apply shrink-0;
+}
+
+.address-default-toggle {
+  @apply rounded-xl bg-white p-3;
+}
+
+.cart-freshness-note {
+  border-left: 3px solid #a34a5a;
+  @apply flex flex-col gap-2 rounded-xl bg-[#fffaf6] p-4 text-berry;
+}
+
+.cart-freshness-note p {
+  font-family: 'Playfair Display', serif;
+  @apply text-sm italic leading-5 text-ink;
+}
+
+.cart-freshness-note small {
+  @apply text-[9px] leading-4 text-stone-500;
+}
+
 .order-heading {
   @apply mt-8 flex items-center justify-between;
 }
@@ -171,6 +377,10 @@
 .order-heading-title {
   font-family: 'Playfair Display', serif;
   @apply text-xl;
+}
+
+.order-history-button {
+  @apply mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-[#e4d7cc] bg-white py-3 text-xs font-bold text-stone-600 transition hover:border-berry hover:text-berry;
 }
 
 .order-count {
@@ -191,7 +401,16 @@
 }
 
 .order-number {
-  @apply text-xs font-bold;
+  @apply mt-1 text-[10px] font-medium text-stone-500;
+}
+
+.order-identification {
+  @apply min-w-0;
+}
+
+.order-display-name {
+  font-family: 'Playfair Display', serif;
+  @apply truncate text-sm font-semibold text-ink;
 }
 
 .order-date {
@@ -208,6 +427,10 @@
 
 .order-items-count {
   @apply text-stone-500;
+}
+
+.order-invoice-link {
+  @apply mt-3 text-[11px] font-bold text-berry underline-offset-2 hover:underline;
 }
 
 .empty-orders {
@@ -272,10 +495,114 @@
   @apply mt-1 text-[11px] text-stone-500;
 }
 
+.order-modal-backdrop {
+  background: rgb(36 27 24 / 55%);
+  @apply fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-[2px];
+}
+
+.order-modal {
+  @apply flex max-h-[min(85vh,760px)] w-full max-w-[760px] flex-col overflow-hidden rounded-3xl bg-cream shadow-2xl;
+}
+
+.profile-settings-modal {
+  @apply max-w-[600px];
+}
+
+.profile-settings-modal-content {
+  @apply overflow-y-auto p-6;
+}
+
+.invoice-modal {
+  @apply max-w-[640px];
+}
+
+.order-modal-header {
+  @apply flex items-center justify-between border-b border-[#eee2d9] px-6 py-5;
+}
+
+.order-modal-title {
+  font-family: 'Playfair Display', serif;
+  @apply mt-1 text-2xl;
+}
+
+.order-modal-actions {
+  @apply flex items-center gap-2;
+}
+
+.order-modal-content {
+  @apply overflow-y-auto p-6;
+}
+
+.order-modal-content .order-list {
+  @apply mt-0;
+}
+
+.invoice-summary {
+  @apply grid grid-cols-3 gap-3 rounded-2xl bg-white p-4;
+}
+
+.invoice-summary > div {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.invoice-label {
+  @apply text-[9px] font-bold uppercase tracking-[.12em] text-stone-400;
+}
+
+.invoice-summary strong {
+  @apply truncate text-xs;
+}
+
+.invoice-table {
+  @apply mt-5 overflow-x-auto rounded-2xl bg-white;
+}
+
+.invoice-row {
+  @apply grid min-w-[500px] grid-cols-[minmax(0,1fr)_48px_90px_90px] items-center gap-2 border-t border-[#f2ece6] px-4 py-3 text-xs;
+}
+
+.invoice-table-heading {
+  @apply border-0 bg-[#f7f0e9] text-[9px] font-bold uppercase tracking-wide text-stone-500;
+}
+
+.invoice-row > :not(:first-child) {
+  @apply text-right;
+}
+
+.invoice-product-name {
+  @apply truncate font-semibold text-ink;
+}
+
+.invoice-total {
+  @apply mt-5 flex items-center justify-between border-t border-[#e6d9cd] pt-4 text-sm;
+}
+
+.invoice-total strong {
+  @apply text-lg;
+}
+
+.invoice-note {
+  @apply mt-3 text-center text-[10px] text-stone-400;
+}
+
 @media (max-width: 639px) {
   .browse-options {
     left: 0;
     max-height: min(60vh, 420px);
     overflow-y: auto;
+  }
+
+  .order-modal-header,
+  .order-modal-content,
+  .profile-settings-modal-content {
+    @apply px-4;
+  }
+
+  .invoice-summary {
+    @apply grid-cols-1;
+  }
+
+  .profile-field-grid {
+    @apply grid-cols-1;
   }
 }
