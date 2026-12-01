@@ -5,7 +5,7 @@
 
 .hero-card {
   @apply relative overflow-hidden rounded-[26px] bg-[#eee1d4];
-  min-height: clamp(360px, 55svh, 490px);
+  min-height: clamp(360px, calc(100svh - 180px), 600px);
 }
 
 .hero-image,
@@ -23,7 +23,7 @@
 
 .hero-copy {
   @apply relative flex max-w-[620px] flex-col items-start justify-center px-6 pb-16 pt-8 text-white sm:px-14;
-  min-height: clamp(360px, 55svh, 490px);
+  min-height: clamp(360px, calc(100svh - 210px), 560px);
 }
 
 .hero-eyebrow {
